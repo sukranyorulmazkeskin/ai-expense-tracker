@@ -120,6 +120,8 @@
               <div class="transaction-actions">
                 <strong> -{{ "%.2f"|format(expense.amount) }} ₺ </strong>
 
+                <button type="button" class="edit-button">Edit</button>
+                
                 <form
                   action="{{ url_for('delete_expense', expense_index=loop.revindex0) }}"
                   method="POST"

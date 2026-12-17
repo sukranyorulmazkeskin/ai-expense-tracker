@@ -78,6 +78,46 @@ def delete_expense(expense_index):
 
     return redirect("/")
 
+@a
+pp.route("/edit_expense/<int:expense_index>", methods=["GET", "POST"])
+def edit_expense(expense_index):
+    expenses = load_expenses()
+
+    if expense_index < 0 or expense_index >= len(expenses):
+        return redirect("/")
+
+    if request.method == "POST":
+        name = request.form.get("name", "").strip()
+        amount = request.form.get("amount", "")
+        category = request.form.get("category", "").strip()
+
+        if not name or not amount or not category:
+            return redirect("/")
+
+        try:
+            amount = float(amount.replace(",", "."))
+        except ValueError:
+            return redirect("/")
+
+        if amount <= 0:
+            return redirect("/")
+
+        expenses[expense_index] = {
+            "name": name,
+            "amount": amount,
+            "category": category
+        }
+
+        save_expenses(expenses)
+        return redirect("/")
+
+    expense = expenses[expense_index]
+
+    return render_template(
+        "edit_expense.html",
+        expense=expense,
+        expense_index=expense_index
+    )
 
 if __name__ == "__main__":
     app.run(debug=True)

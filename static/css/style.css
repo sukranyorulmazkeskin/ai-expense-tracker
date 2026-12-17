@@ -286,5 +286,20 @@ body {
   color: white;
 }
 .hidden {
-    display: none;
+  display: none;
+}
+.edit-button {
+  background-color: #2d3150;
+  color: #a78bfa;
+  border: 1px solid #8b5cf6;
+  padding: 8px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 13px;
+  transition: 0.2s;
+}
+
+.edit-button:hover {
+  background-color: #8b5cf6;
+  color: white;
 }
