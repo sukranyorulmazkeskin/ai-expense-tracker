@@ -78,8 +78,8 @@ def delete_expense(expense_index):
 
     return redirect("/")
 
-@a
-pp.route("/edit_expense/<int:expense_index>", methods=["GET", "POST"])
+# Edit an expense
+@app.route("/edit_expense/<int:expense_index>", methods=["GET", "POST"])
 def edit_expense(expense_index):
     expenses = load_expenses()
 
@@ -120,4 +120,4 @@ def edit_expense(expense_index):
     )
 
 if __name__ == "__main__":
-    app.run(debug=True)
+ app.run(debug=True, port=5001)
