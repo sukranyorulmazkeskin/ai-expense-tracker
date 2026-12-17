@@ -1,4 +1,21 @@
-expenses = []
+import json
+
+# Function to load expenses from the JSON file
+def load_expenses():
+    try:
+        with open("expenses.json", "r") as file:
+            expenses = json.load(file)
+            return expenses
+
+    except (FileNotFoundError, json.JSONDecodeError):
+        return []
+   
+expenses = load_expenses()
+
+# Function to save expenses to the JSON file
+def save_expenses():
+    with open("expenses.json", "w") as file:
+        json.dump(expenses, file)
 
 # Function to add an expense
 def add_expense(name, amount, category):
@@ -8,6 +25,7 @@ def add_expense(name, amount, category):
         "category": category
     }
     expenses.append(expense)
+    save_expenses()
     print("Expense added successfully!")
 
 #Function to view all expenses
