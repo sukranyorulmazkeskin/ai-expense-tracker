@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>AI Expense Tracker</title>
+
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/style.css') }}"
+    />
+  </head>
+
+  <body>
+    <div class="app-container">
+      <aside class="sidebar">
+        <h2 class="logo">FinTrack<span>.</span></h2>
+
+        <nav>
+          <a href="#" class="active">Dashboard</a>
+          <a href="#">Transactions</a>
+          <a href="#">Analytics</a>
+          <a href="#">AI Assistant</a>
+        </nav>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <div>
+            <h1>Dashboard</h1>
+            <p>Welcome back! Here's your financial overview.</p>
+          </div>
+
+          <a href="#add-expense" class="add-button"> + Add Expense </a>
+        </header>
+
+        <section class="summary-cards">
+          <div class="summary-card">
+            <p>Total Expenses</p>
+            <h2>{{ "%.2f"|format(total_expenses) }} ₺</h2>
+          </div>
+
+          <div class="summary-card">
+            <p>Number of Expenses</p>
+            <h2>{{ expenses|length }}</h2>
+          </div>
+
+          <div class="summary-card">
+            <p>Categories</p>
+            <h2>{{ expenses|map(attribute='category')|unique|list|length }}</h2>
+          </div>
+        </section>
+
+        <section class="content-section" id="add-expense">
+          <h2>Add New Expense</h2>
+
+          <form
+            action="{{ url_for('add_expense') }}"
+            method="POST"
+            class="expense-form"
+          >
+            <div class="form-group">
+              <label for="name">Expense Name</label>
+              <input
+                type="text"
+                id="name"
+                name="name"
+                placeholder="e.g. Grocery shopping"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="amount">Amount (₺)</label>
+              <input
+                type="number"
+                id="amount"
+                name="amount"
+                placeholder="0.00"
+                min="0.01"
+                step="0.01"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="category">Category</label>
+
+              <select id="category" name="category" required>
+                <option value="">Select a category</option>
+                <option value="Food">Food</option>
+                <option value="Transport">Transport</option>
+                <option value="Shopping">Shopping</option>
+                <option value="Bills">Bills</option>
+                <option value="Entertainment">Entertainment</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+
+            <button type="submit" class="add-button">Save Expense</button>
+          </form>
+        </section>
+
+        <section class="content-section transactions-section">
+          <h2>Recent Transactions</h2>
+
+          {% if expenses %}
+
+          <div class="transaction-list">
+            {% for expense in expenses|reverse %}
+            <div class="transaction-item">
+              <div>
+                <h3>{{ expense.name }}</h3>
+                <p>{{ expense.category }}</p>
+              </div>
+
+              <div class="transaction-actions">
+                <strong> -{{ "%.2f"|format(expense.amount) }} ₺ </strong>
+
+                <form
+                  action="{{ url_for('delete_expense', expense_index=loop.revindex0) }}"
+                  method="POST"
+                >
+                  <button type="submit" class="delete-button">Delete</button>
+                </form>
+              </div>
+            </div>
+
+            {% endfor %}
+          </div>
+
+          {% else %}
+
+          <p>No expenses found. Add your first expense!</p>
+
+          {% endif %}
+        </section>
+      </main>
+    </div>
+  </body>
+</html>

@@ -1,1 +1,12 @@
-[{"name": "Coffee", "amount": 250.0, "category": "Food"}, {"name": "Coffee", "amount": 250.0, "category": "Food"}]
+[
+    {
+        "name": "Coffee",
+        "amount": 250.0,
+        "category": "Food"
+    },
+    {
+        "name": "Makeup",
+        "amount": 50.0,
+        "category": "Shopping"
+    }
+]
