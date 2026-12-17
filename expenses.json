@@ -8,5 +8,10 @@
         "name": "Makeup",
         "amount": 50.0,
         "category": "Shopping"
+    },
+    {
+        "name": "Sephora",
+        "amount": 40.0,
+        "category": "Shopping"
     }
 ]

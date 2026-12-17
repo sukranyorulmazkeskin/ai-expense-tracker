@@ -32,7 +32,9 @@
             <p>Welcome back! Here's your financial overview.</p>
           </div>
 
-          <a href="#add-expense" class="add-button"> + Add Expense </a>
+          <button type="button" class="add-button" id="toggle-expense">
+            + Add Expense
+          </button>
         </header>
 
         <section class="summary-cards">
@@ -52,7 +54,7 @@
           </div>
         </section>
 
-        <section class="content-section" id="add-expense">
+        <section class="content-section hidden" id="add-expense">
           <h2>Add New Expense</h2>
 
           <form
@@ -138,5 +140,6 @@
         </section>
       </main>
     </div>
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
   </body>
 </html>
