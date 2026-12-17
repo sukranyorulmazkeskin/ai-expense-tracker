@@ -25,16 +25,42 @@ def save_expenses(expenses):
 def home():
     expenses = load_expenses()
 
+    selected_category = request.args.get("category", "")
+
+    if selected_category:
+        filtered_expenses = [
+            expense for expense in expenses
+            if expense["category"].lower() == selected_category.lower()
+        ]
+    else:
+        filtered_expenses = expenses
+
     total_expenses = sum(
-        expense["amount"] for expense in expenses
+        expense["amount"] for expense in filtered_expenses
     )
 
+    categories = sorted(set(
+        expense["category"] for expense in expenses
+    ))
+    category_totals = {}
+
+    for expense in expenses:
+        category = expense["category"]
+        amount = expense["amount"]
+
+        if category in category_totals:
+            category_totals[category] += amount
+        else:
+            category_totals[category] = amount
+            
     return render_template(
-        "index.html",
-        expenses=expenses,
-        total_expenses=total_expenses
-    )
-
+    "index.html",
+    expenses=filtered_expenses,
+    total_expenses=total_expenses,
+    categories=categories,
+    selected_category=selected_category,
+    category_totals=category_totals
+)
 
 # Add a new expense
 @app.route("/add_expense", methods=["POST"])

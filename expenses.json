@@ -13,5 +13,10 @@
         "name": "Sephora",
         "amount": 400.0,
         "category": "Shopping"
+    },
+    {
+        "name": "Bim",
+        "amount": 50.0,
+        "category": "Food"
     }
 ]

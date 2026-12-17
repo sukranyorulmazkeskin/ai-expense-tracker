@@ -104,8 +104,40 @@
           </form>
         </section>
 
+        <section class="content-section chart-section">
+          <h2>Expenses by Category</h2>
+
+          <div class="chart-layout">
+            <div class="chart-container">
+              <canvas id="expenseChart"></canvas>
+            </div>
+
+            <div class="category-summary">
+              <h3>Category Breakdown</h3>
+              <div id="category-summary-list"></div>
+            </div>
+          </div>
+
+          <script id="chart-data" type="application/json">
+            {{ category_totals | tojson }}
+          </script>
+        </section>
+
         <section class="content-section transactions-section">
           <h2>Recent Transactions</h2>
+
+          <form action="/" method="GET" class="filter-form">
+            <select name="category" onchange="this.form.submit()">
+              <option value="">All Categories</option>
+
+              {% for category in categories %} {% if selected_category ==
+              category %}
+              <option value="{{ category }}" selected>{{ category }}</option>
+              {% else %}
+              <option value="{{ category }}">{{ category }}</option>
+              {% endif %} {% endfor %}
+            </select>
+          </form>
 
           {% if expenses %}
 
@@ -146,6 +178,7 @@
         </section>
       </main>
     </div>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script src="{{ url_for('static', filename='js/script.js') }}"></script>
   </body>
 </html>
